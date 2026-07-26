@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SwiftLink - A premium, high-performance, and scalable URL shortener service with real-time click tracking analytics and visual dashboards.">
+    <title>SwiftLink | High-Performance URL Shortener & Analytics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Background Hues -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-bolt logo-icon"></i>
+                <span class="logo-text">SwiftLink</span>
+            </div>
+            <p class="tagline">Scale your reach. Shorten, save, and track your links instantly.</p>
+        </header>
+
+        <!-- Main Form & Collection Grid -->
+        <main class="main-content">
+            <div class="grid-layout">
+                <!-- Shorten Link Panel -->
+                <section class="card form-card">
+                    <h1 class="card-title">Shorten a Long URL</h1>
+                    <form id="shortenForm" class="shorten-form">
+                        <div class="input-group">
+                            <label for="longUrl" class="sr-only">Original Long URL</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-link input-icon"></i>
+                                <input type="url" id="longUrl" placeholder="Paste your long URL here (e.g. https://google.com)..." required autocomplete="off">
+                            </div>
+                        </div>
+
+                        <!-- Collection Selector -->
+                        <div class="input-group">
+                            <label for="linkCollection" class="sr-only">Assign to Collection</label>
+                            <div class="input-wrapper select-wrapper">
+                                <i class="fa-regular fa-folder input-icon"></i>
+                                <select id="linkCollection">
+                                    <option value="">-- No Collection / Folder --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Custom Alias Toggle -->
+                        <div class="alias-toggle-container">
+                            <button type="button" id="toggleAliasBtn" class="toggle-alias-btn">
+                                <span class="btn-text"><i class="fa-solid fa-wand-magic-sparkles icon-sparkle"></i> Add Custom Alias (Optional)</span>
+                                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                            </button>
+                        </div>
+
+                        <div id="aliasInputWrapper" class="alias-input-wrapper hidden">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-signature input-icon"></i>
+                                <span class="domain-prefix" id="domainPrefix">swift.lnk/</span>
+                                <input type="text" id="customAlias" placeholder="my-custom-slug" pattern="^[a-zA-Z0-9_-]*$" title="Letters, numbers, hyphens, and underscores only.">
+                            </div>
+                            <span class="alias-hint">Only alphanumeric characters, hyphens, and underscores are allowed.</span>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="submit-btn">
+                            <span>Shorten Link</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Collection Directory Manager -->
+                <section class="card collection-card">
+                    <h2 class="card-title">Link Collections (Folders)</h2>
+                    <form id="collectionForm" class="collection-form">
+                        <div class="input-wrapper form-action-row">
+                            <i class="fa-regular fa-folder-open input-icon"></i>
+                            <input type="text" id="collectionName" placeholder="New folder name..." required autocomplete="off">
+                            <button type="submit" id="addColBtn" class="btn-inline-add" title="Create Collection">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="collections-list-container">
+                        <ul class="collections-list" id="collectionsList">
+                            <!-- Dynamic folder list items -->
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Saved Links List Section -->
+            <section class="card list-card">
+                <div class="list-header">
+                    <div class="list-title-wrapper">
+                        <h2 class="card-title">Saved URL Dashboard</h2>
+                        <span class="badge" id="totalCountBadge">0 saved</span>
+                    </div>
+                    
+                    <div class="header-filters">
+                        <!-- Filter by Collection -->
+                        <div class="filter-wrapper select-wrapper">
+                            <i class="fa-solid fa-filter filter-icon"></i>
+                            <select id="filterCollection">
+                                <option value="">All Collections</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Search Filter -->
+                        <div class="search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="searchInput" placeholder="Search saved URLs...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="urls-table" id="urlsTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">Original URL</th>
+                                <th scope="col">Shortened URL</th>
+                                <th scope="col">Collection</th>
+                                <th scope="col" class="text-center">Clicks</th>
+                                <th scope="col" class="text-center">Created</th>
+                                <th scope="col" class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="urlTableBody">
+                            <tr id="emptyRow">
+                                <td colspan="6" class="empty-state">
+                                    <div class="empty-state-content">
+                                        <i class="fa-regular fa-folder-open empty-icon"></i>
+                                        <p>No shortened URLs saved yet. Let's create your first one!</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 SwiftLink. Built for scalability using FastAPI, Python, and Base62 Encoding.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Client Controller Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

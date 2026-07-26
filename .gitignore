@@ -1,0 +1,16 @@
+# Environment files
+.env
+
+# Databases
+*.db
+
+# Server/Test logs
+*.log
+server_test.log
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
